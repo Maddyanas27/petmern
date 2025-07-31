@@ -1,0 +1,67 @@
+.dashboard {
+  padding: 30px;
+  width: 82%;
+}
+
+.dashboard h1 {
+  margin-bottom: 30px;
+  color: #333;
+  font-size: 2.5rem;
+}
+
+.recent-orders {
+  margin-top: 40px;
+}
+
+.recent-orders h2 {
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 1.8rem;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status.food-processing {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status.out-for-delivery {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.status.delivered {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .dashboard h1 {
+    font-size: 2rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .table {
+    font-size: 14px;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px;
+  }
+}

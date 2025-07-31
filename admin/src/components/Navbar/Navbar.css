@@ -1,0 +1,49 @@
+.navbar {
+  padding: 8px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .logo {
+  width: max(10%, 80px);
+}
+
+.navbar-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .profile {
+  width: 40px;
+  border-radius: 50%;
+}
+
+.navbar-profile-dropdown {
+  position: absolute;
+  display: none;
+  right: 0;
+  top: 100%;
+  z-index: 1;
+  background-color: #fff2ef;
+  padding: 12px 25px;
+  border-radius: 4px;
+  border: 1px solid #ff6b35;
+  outline: 2px solid white;
+}
+
+.navbar-profile:hover .navbar-profile-dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.navbar-profile-dropdown p {
+  cursor: pointer;
+  color: #ff6b35;
+  font-weight: 500;
+}

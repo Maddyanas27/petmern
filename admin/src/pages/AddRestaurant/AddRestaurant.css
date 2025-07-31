@@ -1,0 +1,106 @@
+.add-restaurant {
+  width: 70%;
+  margin-left: 5vw;
+  margin-top: 50px;
+  color: #6d6d6d;
+  font-size: max(1vw, 10px);
+}
+
+.add-restaurant img {
+  width: 120px;
+}
+
+.add-img-upload {
+  margin-bottom: 20px;
+}
+
+.add-img-upload img {
+  cursor: pointer;
+}
+
+.add-restaurant-name,
+.add-restaurant-description {
+  margin-bottom: 20px;
+}
+
+.add-restaurant-name input,
+.add-restaurant-description textarea {
+  padding: 10px;
+}
+
+.add-cuisine-delivery,
+.add-fees-minimum,
+.add-contact-info {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.add-address-section {
+  margin-bottom: 20px;
+}
+
+.add-address-section h3 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.add-address-row {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 15px;
+}
+
+.add-cuisine input,
+.add-delivery-time input,
+.add-delivery-fee input,
+.add-minimum-order input,
+.add-street input,
+.add-city input,
+.add-state input,
+.add-zipcode input,
+.add-phone input,
+.add-email input {
+  padding: 10px;
+}
+
+.add-btn {
+  max-width: 200px;
+  border: none;
+  padding: 10px 30px;
+  background-color: #ff6b35;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.add-btn:hover {
+  background-color: #e55a2b;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flex-col p {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 750px) {
+  .add-restaurant {
+    width: 90%;
+    margin-left: 2vw;
+  }
+
+  .add-cuisine-delivery,
+  .add-fees-minimum,
+  .add-contact-info,
+  .add-address-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

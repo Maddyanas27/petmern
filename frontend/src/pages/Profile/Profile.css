@@ -1,0 +1,106 @@
+.profile {
+  margin: 50px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.profile-container {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+}
+
+.profile-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #555;
+}
+
+.form-group input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #ff6b35;
+}
+
+.form-group input:disabled {
+  background-color: #f8f9fa;
+  color: #6c757d;
+}
+
+.profile-actions {
+  margin-top: 20px;
+}
+
+.profile-actions button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.profile-actions > button {
+  background-color: #ff6b35;
+  color: white;
+  width: 100%;
+}
+
+.profile-actions > button:hover {
+  background-color: #e55a2b;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-actions button {
+  flex: 1;
+}
+
+.edit-actions button[type="submit"] {
+  background-color: #28a745;
+  color: white;
+}
+
+.edit-actions button[type="submit"]:hover {
+  background-color: #218838;
+}
+
+.edit-actions button[type="button"] {
+  background-color: #6c757d;
+  color: white;
+}
+
+.edit-actions button[type="button"]:hover {
+  background-color: #5a6268;
+}

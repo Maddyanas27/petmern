@@ -1,0 +1,52 @@
+.list {
+  width: 70%;
+  margin-left: 5vw;
+  margin-top: 50px;
+  color: #6d6d6d;
+  font-size: max(1vw, 10px);
+}
+
+.list-table {
+  width: 100%;
+  margin-top: 30px;
+}
+
+.list-table-format {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.5fr 1fr 1fr 1fr 1fr 0.5fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid #cacaca;
+  font-size: 13px;
+}
+
+.list-table-format.title {
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+.list-table-format img {
+  width: 50px;
+}
+
+.cursor {
+  cursor: pointer;
+}
+
+@media (max-width: 750px) {
+  .list {
+    width: 90%;
+    margin-left: 2vw;
+  }
+
+  .list-table-format {
+    grid-template-columns: 1fr 2fr 1fr 1fr;
+    font-size: 12px;
+  }
+
+  .list-table-format img {
+    width: 40px;
+  }
+}

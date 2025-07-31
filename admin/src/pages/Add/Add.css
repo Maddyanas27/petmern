@@ -1,0 +1,87 @@
+.add {
+  width: 70%;
+  margin-left: 5vw;
+  margin-top: 50px;
+  color: #6d6d6d;
+  font-size: max(1vw, 10px);
+}
+
+.add img {
+  width: 120px;
+}
+
+.add-img-upload {
+  margin-bottom: 20px;
+}
+
+.add-img-upload img {
+  cursor: pointer;
+}
+
+.add-product-name {
+  margin-bottom: 20px;
+}
+
+.add-product-name input {
+  padding: 10px;
+}
+
+.add-product-description {
+  margin-bottom: 20px;
+}
+
+.add-product-description textarea {
+  padding: 10px;
+}
+
+.add-category-price {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.add-restaurant-details {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.add-price input,
+.add-category select,
+.add-restaurant input,
+.add-prep-time input,
+.add-veg-option select {
+  padding: 10px;
+}
+
+.add-btn {
+  max-width: 120px;
+  border: none;
+  padding: 10px 30px;
+  background-color: #000;
+  color: white;
+  cursor: pointer;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flex-col p {
+  margin: 0;
+}
+
+@media (max-width: 750px) {
+  .add {
+    width: 90%;
+    margin-left: 2vw;
+  }
+
+  .add-category-price,
+  .add-restaurant-details {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

@@ -1,0 +1,14 @@
+.app {
+  width: 100%;
+}
+
+.app-content {
+  display: flex;
+}
+
+.app hr {
+  border: none;
+  height: 1px;
+  background-color: #cacaca;
+  margin: 0px 20px;
+}
