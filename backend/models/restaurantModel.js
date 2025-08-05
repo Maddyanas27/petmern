@@ -23,7 +23,7 @@ const restaurantSchema = new mongoose.Schema({
     open: { type: String, default: "09:00" },
     close: { type: String, default: "23:00" },
   },
-  menu: [{ type: mongoose.Schema.Types.ObjectId, ref: "Food" }],
+  menu: [{ type: mongoose.Schema.Types.ObjectId, ref: "food" }],
 })
 
 const restaurantModel = mongoose.models.restaurant || mongoose.model("restaurant", restaurantSchema)

@@ -114,14 +114,13 @@ const Add = ({ url }) => {
         </div>
         <div className="add-restaurant-details">
           <div className="add-restaurant flex-col">
-            <p>Restaurant ID</p>
+            <p>Restaurant ID (Optional - Leave empty for default restaurant)</p>
             <input
               onChange={onChangeHandler}
               value={data.restaurant}
               type="text"
               name="restaurant"
-              placeholder="Restaurant ID"
-              required
+              placeholder="Restaurant ID (Optional)"
             />
           </div>
           <div className="add-prep-time flex-col">

@@ -1,5 +1,3 @@
-"use client"
-
 import { useContext, useState } from "react"
 import "./Navbar.css"
 import { assets } from "../../assets/assets"
@@ -19,8 +17,8 @@ const Navbar = ({ setShowLogin }) => {
 
   return (
     <div className="navbar">
-      <Link to="/">
-        <img src={assets.logo || "/placeholder.svg"} alt="" className="logo" />
+      <Link to="/" className="logo-container">
+        <img src={assets.logo || "/placeholder.svg"} alt="AnasDel Logo" className="logo" />
       </Link>
       <ul className="navbar-menu">
         <Link to="/" onClick={() => setMenu("home")} className={menu === "home" ? "active" : ""}>
@@ -37,10 +35,10 @@ const Navbar = ({ setShowLogin }) => {
         </a>
       </ul>
       <div className="navbar-right">
-        <img src={assets.search_icon || "/placeholder.svg"} alt="" />
+        <img src={assets.search_icon || "/placeholder.svg"} alt="Search" />
         <div className="navbar-search-icon">
           <Link to="/cart">
-            <img src={assets.basket_icon || "/placeholder.svg"} alt="" />
+            <img src={assets.basket_icon || "/placeholder.svg"} alt="Cart" />
           </Link>
           <div className={getTotalCartAmount() === 0 ? "" : "dot"}></div>
         </div>
@@ -48,19 +46,19 @@ const Navbar = ({ setShowLogin }) => {
           <button onClick={() => setShowLogin(true)}>sign in</button>
         ) : (
           <div className="navbar-profile">
-            <img src={assets.profile_icon || "/placeholder.svg"} alt="" />
+            <img src={assets.profile_icon || "/placeholder.svg"} alt="Profile" />
             <ul className="nav-profile-dropdown">
               <li onClick={() => navigate("/myorders")}>
-                <img src={assets.bag_icon || "/placeholder.svg"} alt="" />
+                <img src={assets.bag_icon || "/placeholder.svg"} alt="Orders" />
                 <p>Orders</p>
               </li>
               <li onClick={() => navigate("/profile")}>
-                <img src={assets.profile_icon || "/placeholder.svg"} alt="" />
+                <img src={assets.profile_icon || "/placeholder.svg"} alt="Profile" />
                 <p>Profile</p>
               </li>
               <hr />
               <li onClick={logout}>
-                <img src={assets.logout_icon || "/placeholder.svg"} alt="" />
+                <img src={assets.logout_icon || "/placeholder.svg"} alt="Logout" />
                 <p>Logout</p>
               </li>
             </ul>

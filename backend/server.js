@@ -1,5 +1,6 @@
 const express = require("express")
 const cors = require("cors")
+const mongoose = require("mongoose")
 const connectDB = require("./config/db")
 const foodRouter = require("./routes/foodRoute")
 const userRouter = require("./routes/userRoute")
@@ -29,6 +30,34 @@ app.use("/images", express.static("uploads"))
 
 app.get("/", (req, res) => {
   res.send("API Working")
+})
+
+app.get("/health", (req, res) => {
+  res.json({ 
+    status: "OK", 
+    message: "Backend is running", 
+    timestamp: new Date().toISOString(),
+    database: mongoose.connection.readyState === 1 ? "Connected" : "Disconnected"
+  })
+})
+
+app.get("/test-db", async (req, res) => {
+  try {
+    const foodCount = await mongoose.model('food').countDocuments()
+    const restaurantCount = await mongoose.model('restaurant').countDocuments()
+    res.json({
+      status: "OK",
+      foodCount,
+      restaurantCount,
+      database: mongoose.connection.readyState === 1 ? "Connected" : "Disconnected"
+    })
+  } catch (error) {
+    res.json({
+      status: "Error",
+      error: error.message,
+      database: mongoose.connection.readyState === 1 ? "Connected" : "Disconnected"
+    })
+  }
 })
 
 app.listen(port, () => {

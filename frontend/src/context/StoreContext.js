@@ -1,7 +1,6 @@
-"use client"
-
 import { createContext, useEffect, useState } from "react"
 import axios from "axios"
+import { food_list as localFoodList } from "../assets/assets"
 
 export const StoreContext = createContext(null)
 
@@ -19,14 +18,22 @@ const StoreContextProvider = (props) => {
       setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }))
     }
     if (token) {
-      await axios.post(url + "/api/cart/add", { itemId }, { headers: { token } })
+      try {
+        await axios.post(url + "/api/cart/add", { itemId }, { headers: { token } })
+      } catch (error) {
+        console.log("Error adding to cart:", error.message)
+      }
     }
   }
 
   const removeFromCart = async (itemId) => {
     setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }))
     if (token) {
-      await axios.post(url + "/api/cart/remove", { itemId }, { headers: { token } })
+      try {
+        await axios.post(url + "/api/cart/remove", { itemId }, { headers: { token } })
+      } catch (error) {
+        console.log("Error removing from cart:", error.message)
+      }
     }
   }
 
@@ -34,7 +41,7 @@ const StoreContextProvider = (props) => {
     let totalAmount = 0
     for (const item in cartItems) {
       if (cartItems[item] > 0) {
-        const itemInfo = food_list.find((product) => product._id === item)
+        const itemInfo = food_list?.find((product) => product._id === item)
         if (itemInfo) {
           totalAmount += itemInfo.price * cartItems[item]
         }
@@ -44,18 +51,49 @@ const StoreContextProvider = (props) => {
   }
 
   const fetchFoodList = async () => {
-    const response = await axios.get(url + "/api/food/list")
-    setFoodList(response.data.data)
+    try {
+      console.log("Fetching food list from:", url + "/api/food/list")
+      const response = await axios.get(url + "/api/food/list", {
+        timeout: 5000,
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+      console.log("Food list response:", response.data)
+      if (response.data.success) {
+        setFoodList(response.data.data)
+        console.log("Food list set successfully:", response.data.data.length, "items")
+      } else {
+        console.log("Error fetching food list: API returned false")
+        setFoodList(localFoodList)
+      }
+    } catch (error) {
+      console.log("Error fetching food list:", error.message)
+      console.log("Error details:", error.response?.data || error.code)
+      // Use local food list if backend is not available
+      setFoodList(localFoodList)
+    }
   }
 
   const fetchRestaurantList = async () => {
-    const response = await axios.get(url + "/api/restaurant/list")
-    setRestaurantList(response.data.data)
+    try {
+      const response = await axios.get(url + "/api/restaurant/list")
+      setRestaurantList(response.data.data)
+    } catch (error) {
+      console.log("Error fetching restaurant list:", error.message)
+      // Use placeholder data if backend is not available
+      setRestaurantList([])
+    }
   }
 
   const loadCartData = async (token) => {
-    const response = await axios.post(url + "/api/cart/get", {}, { headers: { token } })
-    setCartItems(response.data.cartData)
+    try {
+      const response = await axios.post(url + "/api/cart/get", {}, { headers: { token } })
+      setCartItems(response.data.cartData)
+    } catch (error) {
+      console.log("Error loading cart data:", error.message)
+      // Keep existing cart items if backend is not available
+    }
   }
 
   useEffect(() => {
@@ -81,6 +119,7 @@ const StoreContextProvider = (props) => {
     url,
     token,
     setToken,
+    fetchFoodList, // Add this so components can manually refresh
   }
 
   return <StoreContext.Provider value={contextValue}>{props.children}</StoreContext.Provider>

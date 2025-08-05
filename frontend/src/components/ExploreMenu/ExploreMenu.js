@@ -1,4 +1,3 @@
-"use client"
 import "./ExploreMenu.css"
 import { menu_list } from "../../assets/assets"
 

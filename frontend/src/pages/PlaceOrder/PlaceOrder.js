@@ -1,4 +1,3 @@
-"use client"
 
 import { useContext, useEffect, useState } from "react"
 import "./PlaceOrder.css"
@@ -9,6 +8,8 @@ import { toast } from "react-toastify"
 
 const PlaceOrder = () => {
   const { getTotalCartAmount, token, food_list, cartItems, url } = useContext(StoreContext)
+  // Add null check and default to empty array
+  const safeFoodList = food_list || []
   const [data, setData] = useState({
     firstName: "",
     lastName: "",
@@ -33,7 +34,7 @@ const PlaceOrder = () => {
   const placeOrder = async (event) => {
     event.preventDefault()
     const orderItems = []
-    food_list.map((item) => {
+    safeFoodList.map((item) => {
       if (cartItems[item._id] > 0) {
         const itemInfo = item
         itemInfo["quantity"] = cartItems[item._id]
